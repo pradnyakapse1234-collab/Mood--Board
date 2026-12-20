@@ -1,0 +1,38 @@
+{
+  "preference": null,
+  "pagination": {
+    "total": 133668,
+    "limit": 2,
+    "offset": 0,
+    "total_pages": 66834,
+    "current_page": 1
+  },
+  "data": [
+    {
+      "_score": 91.82142,
+      "id": 656,
+      "title": "Lion (One of a Pair, South Pedestal)",
+      "artist_display": "Edward Kemeys (American, 1843\u20131907)\nAmerican Bronze Founding Company (American, founded 1886)\nChicago",
+      "image_id": "d7276e4b-805c-4580-f53e-06b272cbfccf"
+    },
+    {
+      "_score": 60.173313,
+      "id": 45259,
+      "title": "Nude with Cats",
+      "artist_display": "Pablo Picasso\nSpanish, active France, 1881-1973",
+      "image_id": "96c25381-bdfb-81c4-de91-1186aa38ace4"
+    }
+  ],
+  "info": {
+    "license_text": "The description field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu.",
+    "license_links": [
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+      "https://www.artic.edu/terms"
+    ],
+    "version": "1.17"
+  },
+  "config": {
+    "iiif_url": "https://www.artic.edu/iiif/2",
+    "website_url": "https://www.artic.edu"
+  }
+}

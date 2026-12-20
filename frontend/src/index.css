@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #faf8f5;
+    color: #1c1917;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  }
+
+  ::selection {
+    background-color: #f6eae5;
+    color: #7e3a26;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gallery-accent px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-gallery-accentHover focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-accent focus-visible:ring-offset-2 focus-visible:ring-offset-gallery-canvas disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gallery-borderStrong bg-gallery-surface px-4 py-2.5 text-sm font-medium text-gallery-ink transition-colors duration-150 hover:border-gallery-ink/40 hover:bg-gallery-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-accent focus-visible:ring-offset-2 focus-visible:ring-offset-gallery-canvas disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gallery-muted transition-colors duration-150 hover:bg-gallery-subtle hover:text-gallery-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gallery-danger px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#8C2828] focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-danger focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-gallery-borderStrong bg-gallery-surface px-3.5 py-2.5 text-sm text-gallery-ink placeholder:text-gallery-faint transition-colors duration-150 focus:border-gallery-accent focus:outline-none focus:ring-2 focus:ring-gallery-accent/15 disabled:cursor-not-allowed disabled:bg-gallery-subtle disabled:opacity-70;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-sm font-medium text-gallery-ink;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-gallery-border bg-gallery-surface shadow-card;
+  }
+}
+
+.artwork-mat {
+  background: linear-gradient(145deg, #f7f4ef 0%, #ede7df 100%);
+}
