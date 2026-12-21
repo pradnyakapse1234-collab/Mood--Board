@@ -2,7 +2,6 @@
 
 import logging
 
-import httpx
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -10,11 +9,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+
 from app.core.config import settings
 from app.routes.auth import router as auth_router
 from app.routes.boards import router as boards_router
 from app.routes.pins import router as pins_router
 from app.routes.search import router as search_router
+from app.routes.images import router as images_router
 
 logger = logging.getLogger("moodboard")
 
@@ -36,6 +37,7 @@ app.include_router(auth_router)
 app.include_router(boards_router)
 app.include_router(pins_router)
 app.include_router(search_router)
+app.include_router(images_router)
 
 
 def _error_detail(detail: object) -> str:
@@ -88,13 +90,7 @@ def health_check() -> dict[str, str]:
     return {"status": "healthy"}
 
 
-@app.get("/debug/image-check")
-def check_artwork_image() -> dict:
-    image_url = (
-        "https://www.artic.edu/iiif/2/"
-        "2d484387-2509-5e8e-2c43-22f9981972eb/"
-        "full/843,/0/default.jpg"
-    )
+
 
     try:
         response = httpx.get(

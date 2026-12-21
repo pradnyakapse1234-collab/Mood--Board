@@ -65,6 +65,16 @@ function getApiBaseUrl(): string {
   return raw.trim().replace(/\/+$/, '');
 }
 
+export function getArtworkImageUrl(imageUrl: string): string {
+  const match = imageUrl.match(/\/iiif\/2\/([0-9a-f-]{36})\//i);
+
+  if (!match) {
+    return imageUrl;
+  }
+
+  return `${getApiBaseUrl()}/images/${match[1]}`;
+}
+
 function extractErrorMessage(body: ApiErrorBody | null, status: number): string {
   if (body?.detail) {
     if (typeof body.detail === 'string') {

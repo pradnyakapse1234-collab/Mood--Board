@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from 'react';
+import { getArtworkImageUrl } from '../services/api';
 import { ImageIcon } from './Icons';
 
 interface ArtworkImageProps {
@@ -18,13 +20,14 @@ export function ArtworkImage({
   const [isLoaded, setIsLoaded] = useState(false);
 
   const safePlaceholder = placeholder?.trim() ? placeholder.trim() : null;
+  const imageSrc = src ? getArtworkImageUrl(src) : '';
 
   useEffect(() => {
     setHasError(false);
     setIsLoaded(false);
-  }, [src]);
+  }, [imageSrc]);
 
-  if (hasError || !src) {
+  if (hasError || !imageSrc) {
     if (safePlaceholder) {
       return (
         <div className={`relative overflow-hidden bg-gallery-subtle ${className}`}>
@@ -64,7 +67,7 @@ export function ArtworkImage({
           />
         ))}
       <img
-        src={src}
+        src={imageSrc}
         alt={alt}
         loading="lazy"
         referrerPolicy="no-referrer"
