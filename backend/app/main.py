@@ -2,6 +2,8 @@
 
 import logging
 
+import httpx
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -84,3 +86,41 @@ def root() -> dict[str, str]:
 @app.get("/health")
 def health_check() -> dict[str, str]:
     return {"status": "healthy"}
+
+
+@app.get("/debug/image-check")
+def check_artwork_image() -> dict:
+    image_url = (
+        "https://www.artic.edu/iiif/2/"
+        "2d484387-2509-5e8e-2c43-22f9981972eb/"
+        "full/843,/0/default.jpg"
+    )
+
+    try:
+        response = httpx.get(
+            image_url,
+            headers={
+                "User-Agent": "MoodBoardBackend/1.0",
+                "Referer": "https://www.artic.edu/",
+                "AIC-User-Agent": "MoodBoard",
+                "Accept": "image/*",
+            },
+            timeout=15.0,
+            follow_redirects=True,
+        )
+
+        return {
+            "status_code": response.status_code,
+            "content_type": response.headers.get("content-type"),
+            "image_accessible": (
+                response.status_code == 200
+                and response.headers.get("content-type", "").startswith("image/")
+            ),
+        }
+
+    except httpx.HTTPError as exc:
+        logger.warning("Image check failed: %s", type(exc).__name__)
+        return {
+            "image_accessible": False,
+            "error": type(exc).__name__,
+        }
